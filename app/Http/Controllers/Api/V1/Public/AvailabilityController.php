@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Public;
 
 use App\Domain\Availability\Services\AvailabilityService;
+use App\Domain\Availability\Services\StaffAvailabilitySummary;
 use App\Enums\BookingMode;
 use App\Http\Controllers\Controller;
 use App\Models\Business;
@@ -64,6 +65,20 @@ class AvailabilityController extends Controller
         return response()->json([
             'data' => $availability->forDate($business, $location, $service, $filters['date'], $staff, assignment: $assignment),
         ]);
+    }
+
+    public function staffSummary(Request $request, StaffAvailabilitySummary $availability): JsonResponse
+    {
+        $business = $request->attributes->get('business');
+        abort_unless($business instanceof Business, 500);
+        $filters = $request->validate([
+            'staff_ids' => ['required', 'array', 'list', 'min:1', 'max:'.StaffAvailabilitySummary::MAX_STAFF_IDS],
+            'staff_ids.*' => ['required', 'ulid', 'distinct:ignore_case'],
+        ]);
+
+        return response()->json([
+            'data' => $availability->forStaffIds($business, $filters['staff_ids']),
+        ])->header('Cache-Control', 'no-store, private');
     }
 
     public function calendar(Request $request, AvailabilityService $availability): JsonResponse

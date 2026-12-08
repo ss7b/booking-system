@@ -2,10 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Models\AvailabilityCalendar;
 use App\Models\Business;
+use App\Models\CalendarRule;
 use App\Models\Location;
 use App\Models\Service;
 use App\Models\Staff;
+use App\Models\StaffBlock;
+use DateTimeImmutable;
+use DateTimeZone;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -153,6 +158,99 @@ class StaffBookingContextTest extends TestCase
         $this->withHeaders($headers)->getJson('/api/v1/staff?service_id='.$service->getKey().'&location_id='.$location->getKey())
             ->assertOk()
             ->assertJsonPath('data.0.id', $staff->getKey());
+    }
+
+    public function test_staff_summary_reflects_calendar_changes_and_staff_blocks(): void
+    {
+        $business = $this->createBusiness();
+        $location = $this->createLocation($business, 'Main', 'Asia/Riyadh');
+        $service = $this->createService($business, 'Consultation');
+        $firstStaff = $this->createStaff($business, 'First doctor');
+        $secondStaff = $this->createStaff($business, 'Second doctor');
+        $tomorrow = new DateTimeImmutable('tomorrow', new DateTimeZone('Asia/Riyadh'));
+        $openCalendar = AvailabilityCalendar::query()->create([
+            'business_id' => $business->getKey(),
+            'name' => 'Open calendar',
+            'timezone' => 'Asia/Riyadh',
+        ]);
+        $emptyCalendar = AvailabilityCalendar::query()->create([
+            'business_id' => $business->getKey(),
+            'name' => 'Empty calendar',
+            'timezone' => 'Asia/Riyadh',
+        ]);
+        CalendarRule::query()->create([
+            'calendar_id' => $openCalendar->getKey(),
+            'day_of_week' => (int) $tomorrow->format('w'),
+            'start_time' => '09:00:00',
+            'end_time' => '11:00:00',
+        ]);
+        $location->update(['calendar_id' => $openCalendar->getKey()]);
+        $this->assignServiceLocation($service, $location);
+        foreach ([$firstStaff, $secondStaff] as $staff) {
+            $this->assignStaffLocation($staff, $location);
+            $this->assignStaffService($staff, $service);
+        }
+
+        $blockFrom = $tomorrow->setTime(9, 0)->setTimezone(new DateTimeZone('UTC'));
+        StaffBlock::query()->create([
+            'business_id' => $business->getKey(),
+            'staff_id' => $firstStaff->getKey(),
+            'starts_at' => $blockFrom,
+            'ends_at' => $blockFrom->modify('+30 minutes'),
+            'type' => 'time_off',
+        ]);
+
+        $staffIds = [$firstStaff->getKey(), $secondStaff->getKey()];
+        $url = '/api/v1/availability/staff-summary?'.http_build_query([
+            'staff_ids' => array_map('strtoupper', $staffIds),
+        ]);
+        $this->withHeader('X-Business-Slug', $business->slug)->getJson($url)
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.staff_id', $staffIds[0])
+            ->assertJsonPath('data.0.eligible', true)
+            ->assertJsonPath('data.0.next_slot', $tomorrow->setTime(9, 30)->format(DATE_ATOM))
+            ->assertJsonPath('data.1.staff_id', $staffIds[1])
+            ->assertJsonPath('data.1.eligible', true)
+            ->assertJsonPath('data.1.next_slot', $tomorrow->setTime(9, 0)->format(DATE_ATOM));
+
+        $secondStaff->update(['calendar_id' => $emptyCalendar->getKey()]);
+
+        $this->getJson($url)
+            ->assertOk()
+            ->assertJsonPath('data.0.next_slot', $tomorrow->setTime(9, 30)->format(DATE_ATOM))
+            ->assertJsonPath('data.1.eligible', true)
+            ->assertJsonPath('data.1.next_slot', null);
+    }
+
+    public function test_staff_summary_excludes_ineligible_staff_and_rejects_duplicate_ids(): void
+    {
+        $business = $this->createBusiness();
+        $location = $this->createLocation($business, 'Main');
+        $service = $this->createService($business, 'Staffless service');
+        $staff = $this->createStaff($business);
+        $inactiveStaff = $this->createStaff($business, 'Inactive', 'inactive');
+        $otherStaff = $this->createStaff($this->createBusiness(), 'Other business');
+        $this->assignStaffLocation($staff, $location);
+        $this->assignStaffService($staff, $service);
+        $this->assignServiceLocation($service, $location);
+        DB::table('service_locations')->where('service_id', $service->getKey())
+            ->where('location_id', $location->getKey())
+            ->update(['booking_mode' => 'staffless']);
+
+        $staffIds = [$staff->getKey(), $inactiveStaff->getKey(), $otherStaff->getKey()];
+        $this->withHeader('X-Business-Slug', $business->slug)
+            ->getJson('/api/v1/availability/staff-summary?'.http_build_query(['staff_ids' => $staffIds]))
+            ->assertOk()
+            ->assertExactJson(['data' => array_map(static fn (string $id): array => [
+                'staff_id' => $id,
+                'eligible' => false,
+                'next_slot' => null,
+            ], $staffIds)]);
+
+        $this->getJson('/api/v1/availability/staff-summary?'.http_build_query([
+            'staff_ids' => [$staffIds[0], strtoupper($staffIds[0])],
+        ]))->assertUnprocessable()->assertJsonValidationErrors('staff_ids.1');
     }
 
     private function createBusiness(): Business

@@ -9,13 +9,11 @@
     <select
         id="filament-locale"
         name="locale"
+        onchange="this.form.requestSubmit()"
         class="fi-select-input rounded-lg border-gray-300 bg-white py-1 text-sm shadow-sm dark:border-white/10 dark:bg-gray-900"
         dir="ltr"
     >
         <option value="ar" @selected(app()->getLocale() === 'ar')>العربية</option>
         <option value="en" @selected(app()->getLocale() === 'en')>English</option>
     </select>
-    <x-filament::button type="submit" size="sm">
-        {{ __('Change language') }}
-    </x-filament::button>
 </form>

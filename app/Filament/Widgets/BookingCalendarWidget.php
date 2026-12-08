@@ -185,6 +185,9 @@ class BookingCalendarWidget extends FullCalendarWidget
                 'center' => 'title',
                 'right' => 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
             ],
+            'buttonText' => [
+                'list' => __('bookings.calendar.list_view'),
+            ],
             'editable' => false,
             'selectable' => false,
             'nowIndicator' => true,

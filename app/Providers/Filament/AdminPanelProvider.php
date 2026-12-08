@@ -68,11 +68,11 @@ class AdminPanelProvider extends PanelProvider
             })
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
-                fn () => view('filament.components.notification-indicator-hook'),
+                fn () => view('filament.components.locale-switcher'),
             )
             ->renderHook(
-                PanelsRenderHook::TOPBAR_END,
-                fn () => view('filament.components.locale-switcher'),
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn () => view('filament.components.notification-indicator-hook'),
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,

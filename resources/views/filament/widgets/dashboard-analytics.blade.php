@@ -29,12 +29,12 @@
     $describedStats = ['total', 'cancelled', 'pending', 'cancellation_rate'];
 @endphp
 
-<div class="grid gap-6">
-    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+<div class="grid min-w-0 gap-6">
+    <p class="break-words text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ __('dashboard.filters.applied_scope', ['branch' => $branchName, 'range' => $range]) }}
     </p>
 
-    <x-filament::grid :sm="2" :xl="3" class="gap-6">
+    <x-filament::grid :sm="2" :xl="3" class="min-w-0 gap-6">
         @foreach ($statIcons as $metric => $icon)
             {{
                 Stat::make(
@@ -50,7 +50,7 @@
         @endforeach
     </x-filament::grid>
 
-    <x-filament::section :heading="__('dashboard.trend.title')">
+    <x-filament::section :heading="__('dashboard.trend.title')" class="min-w-0">
         @if ($report['statistics']['total'] > 0)
             @include('filament.widgets.dashboard-trend-chart', ['trend' => $report['trend'], 'locale' => $locale])
         @else
@@ -58,8 +58,8 @@
         @endif
     </x-filament::section>
 
-    <x-filament::grid :xl="2" class="gap-6">
-        <x-filament::section :heading="__('dashboard.services.title')">
+    <x-filament::grid :xl="2" class="min-w-0 gap-6">
+        <x-filament::section :heading="__('dashboard.services.title')" class="min-w-0">
             @include('filament.widgets.dashboard-booking-distribution', [
                 'rows' => $report['services'],
                 'emptyMessage' => __('dashboard.services.empty'),
@@ -67,7 +67,7 @@
             ])
         </x-filament::section>
 
-        <x-filament::section :heading="__('dashboard.staff.title')">
+        <x-filament::section :heading="__('dashboard.staff.title')" class="min-w-0">
             @include('filament.widgets.dashboard-booking-distribution', [
                 'rows' => $report['staff'],
                 'emptyMessage' => __('dashboard.staff.empty'),
@@ -77,7 +77,7 @@
         </x-filament::section>
     </x-filament::grid>
 
-    <x-filament::section :heading="__('dashboard.upcoming')">
+    <x-filament::section :heading="__('dashboard.upcoming')" class="min-w-0">
         @include('filament.widgets.dashboard-booking-list', [
             'bookings' => $report['upcoming'],
             'business' => $business,

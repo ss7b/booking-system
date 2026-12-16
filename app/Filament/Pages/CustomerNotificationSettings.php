@@ -17,11 +17,14 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class CustomerNotificationSettings extends Page implements HasTable
 {
     use InteractsWithTable;
+
+    public const REMINDER_LEAD_OPTIONS = [15, 30, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720];
 
     protected static ?string $navigationIcon = 'heroicon-o-paper-airplane';
 
@@ -85,10 +88,11 @@ class CustomerNotificationSettings extends Page implements HasTable
         foreach (CustomerNotificationService::EVENTS as $event) {
             $rule = $config['rules'][$event] ?? [];
             $formEvent = str_replace('.', '_', $event);
+            $leadMinutes = (int) ($rule['lead_minutes'] ?? 60);
             $this->rules[$formEvent] = [
                 'enabled' => (bool) ($rule['enabled'] ?? false),
                 'channels' => array_pad(array_slice($rule['channels'] ?? [], 0, count(CustomerNotificationService::CHANNELS)), count(CustomerNotificationService::CHANNELS), ''),
-                'lead_minutes' => $rule['lead_minutes'] ?? 1440,
+                'lead_minutes' => in_array($leadMinutes, self::REMINDER_LEAD_OPTIONS, true) ? $leadMinutes : 60,
             ];
             $this->templates[$formEvent] = $config['templates'][$event] ?? [];
         }
@@ -130,11 +134,14 @@ class CustomerNotificationSettings extends Page implements HasTable
             'rules.*.enabled' => ['required', 'boolean'],
             'rules.*.channels' => ['nullable'],
             'rules.*.channels.*' => ['nullable', 'string', 'in:email,sms,whatsapp'],
-            'rules.*.lead_minutes' => ['nullable', 'integer', 'between:1,525600'],
+            'rules.booking_reminder.lead_minutes' => ['required', 'integer', Rule::in(self::REMINDER_LEAD_OPTIONS)],
             'templates.*.*.enabled' => ['required', 'boolean'],
             'templates.*.*.subject' => ['nullable', 'string', 'max:255'],
             'templates.*.*.body' => ['nullable', 'string', 'max:5000'],
             'templates.*.*.content_sid' => ['nullable', 'regex:/^$|^HX[a-fA-F0-9]{32}$/'],
+        ], [
+            'rules.booking_reminder.lead_minutes.required' => __('notifications.settings.reminder_lead_required'),
+            'rules.booking_reminder.lead_minutes.in' => __('notifications.settings.reminder_lead_invalid'),
         ]);
 
         $settingsModel = $notifications->settings($this->business());
@@ -179,7 +186,7 @@ class CustomerNotificationSettings extends Page implements HasTable
             $config['rules'][$event] = [
                 'enabled' => (bool) ($ruleInput['enabled'] ?? false),
                 'channels' => $channels,
-                'lead_minutes' => $event === 'booking.reminder' ? (int) ($ruleInput['lead_minutes'] ?? 1440) : null,
+                'lead_minutes' => $event === 'booking.reminder' ? (int) ($ruleInput['lead_minutes'] ?? 60) : null,
             ];
 
             foreach (CustomerNotificationService::CHANNELS as $channel) {

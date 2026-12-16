@@ -28,7 +28,7 @@
                         <time datetime="{{ $startsAt->toIso8601String() }}">{{ $startsAt->translatedFormat(__('dashboard_operations.appointment_format')) }}</time>
                         @if ($booking->location)
                             <span class="mx-1" aria-hidden="true">·</span>
-                            <bdi>{{ $booking->location->name }}</bdi>
+                            <bdi class="break-words">{{ $booking->location->name }}</bdi>
                         @endif
                     </p>
                 </div>

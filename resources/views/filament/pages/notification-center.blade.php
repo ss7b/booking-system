@@ -60,7 +60,23 @@
                                 @if ($setting['notification_type'] === 'booking.reminder_due')
                                     <label class="block text-sm">
                                         <span class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('notifications.ui.reminder_intervals') }}</span>
-                                        <input type="text" wire:model="settings.{{ $index }}.reminder_intervals" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500" placeholder="1440, 120">
+                                        @php($standardIntervals = \App\Filament\Pages\NotificationCenter::REMINDER_INTERVAL_OPTIONS)
+                                        @php($intervalOptions = array_values(array_unique(array_merge($standardIntervals, $setting['reminder_intervals']))))
+                                        <details class="group relative">
+                                            <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+                                                <span>{{ __('notifications.ui.reminder_intervals_selected', ['count' => count($setting['reminder_intervals'])]) }}</span>
+                                                <x-filament::icon icon="heroicon-o-chevron-down" class="h-4 w-4 text-gray-500 transition group-open:rotate-180" />
+                                            </summary>
+                                            <div class="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+                                                @foreach ($intervalOptions as $minutes)
+                                                    <label class="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800">
+                                                        <input type="checkbox" value="{{ $minutes }}" wire:model="settings.{{ $index }}.reminder_intervals" class="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-600">
+                                                        <span>{{ in_array((int) $minutes, $standardIntervals, true) ? __('notifications.ui.reminder_interval_options.'.$minutes) : __('notifications.ui.reminder_interval_saved', ['minutes' => $minutes]) }}</span>
+                                                    </label>
+                                                @endforeach
+                                            </div>
+                                        </details>
+                                        <span class="mt-1 block text-xs text-gray-500 dark:text-gray-400">{{ __('notifications.ui.reminder_intervals_help') }}</span>
                                     </label>
                                 @endif
                             </div>

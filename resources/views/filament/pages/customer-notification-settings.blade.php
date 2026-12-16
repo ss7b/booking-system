@@ -162,7 +162,13 @@
                         @if ($event === 'booking.reminder')
                             <label class="block max-w-sm space-y-1 text-sm">
                                 <span>{{ __('notifications.settings.reminder_lead') }}</span>
-                                <x-filament::input.wrapper><x-filament::input type="number" min="1" max="525600" wire:model="rules.{{ $formEvent }}.lead_minutes" placeholder="1440" /></x-filament::input.wrapper>
+                                <x-filament::input.wrapper>
+                                    <select wire:model="rules.{{ $formEvent }}.lead_minutes" class="w-full border-0 bg-transparent text-sm focus:ring-0 dark:bg-gray-950">
+                                        @foreach (\App\Filament\Pages\CustomerNotificationSettings::REMINDER_LEAD_OPTIONS as $minutes)
+                                            <option value="{{ $minutes }}">{{ __('notifications.settings.reminder_lead_options.'.$minutes) }}</option>
+                                        @endforeach
+                                    </select>
+                                </x-filament::input.wrapper>
                                 @error('rules.'.$formEvent.'.lead_minutes')<span class="text-xs text-danger-600">{{ $message }}</span>@enderror
                             </label>
                         @endif

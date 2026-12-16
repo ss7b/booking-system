@@ -1,6 +1,6 @@
-<x-filament::section :heading="__('reports.bookings.details')">
-    <div class="grid gap-4">
-        <form wire:submit="searchBookings" class="flex flex-col gap-3 sm:flex-row">
+<x-filament::section :heading="__('reports.bookings.details')" class="min-w-0">
+    <div class="grid min-w-0 gap-4">
+        <form wire:submit="searchBookings" class="flex min-w-0 flex-col gap-3 sm:flex-row">
             <x-filament::input.wrapper class="min-w-0 flex-1">
                 <x-filament::input
                     type="search"
@@ -18,7 +18,7 @@
         @if ($rows->isEmpty())
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('reports.bookings.empty') }}</p>
         @else
-            <div class="overflow-x-auto">
+            <div class="min-w-0 overflow-x-auto">
                 <table class="w-full min-w-[60rem] divide-y divide-gray-200 text-start dark:divide-white/10">
                     <thead>
                         <tr class="text-sm font-medium text-gray-500 dark:text-gray-400">

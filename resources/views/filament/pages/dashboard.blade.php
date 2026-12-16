@@ -1,7 +1,7 @@
 <x-filament-panels::page class="fi-dashboard-page">
     <div class="grid min-w-0 gap-6" data-dashboard-page>
         @if ($canViewReports)
-            <div class="overflow-x-auto">
+            <div class="min-w-0 overflow-x-auto">
                 <x-filament::tabs :label="__('dashboard.tabs.label')">
                     @foreach (['dashboard', 'reports'] as $tab)
                         <x-filament::tabs.item
@@ -40,7 +40,7 @@
                 data-dashboard-mode="{{ $analytics ? 'analytics' : 'operations' }}"
                 wire:loading.class="opacity-50"
                 wire:target="applyFilters,selectTab"
-                class="grid gap-6"
+                class="grid min-w-0 gap-6"
             >
                 @if ($analytics)
                     @if ($report !== null)

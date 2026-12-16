@@ -25,6 +25,8 @@ class NotificationCenter extends Page implements HasTable
 {
     use InteractsWithTable;
 
+    public const REMINDER_INTERVAL_OPTIONS = [15, 30, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 1440];
+
     protected static ?string $navigationIcon = 'heroicon-o-bell';
 
     protected static ?string $navigationGroup = 'Booking Management';
@@ -57,7 +59,7 @@ class NotificationCenter extends Page implements HasTable
             $this->settings = collect($center->businessSettings($business))
                 ->map(fn (array $setting): array => [
                     ...$setting,
-                    'reminder_intervals' => implode(',', $setting['reminder_intervals']),
+                    'reminder_intervals' => array_values(array_map('intval', $setting['reminder_intervals'])),
                 ])
                 ->all();
         }
@@ -134,8 +136,11 @@ class NotificationCenter extends Page implements HasTable
 
         $rules = array_map(function (array $setting): array {
             $intervals = $setting['notification_type'] === 'booking.reminder_due'
-                ? array_values(array_filter(array_map('trim', explode(',', (string) $setting['reminder_intervals'])), fn (string $value): bool => $value !== ''))
-                : [];
+                ? array_values(array_unique(array_map('intval', array_filter(
+                    (array) ($setting['reminder_intervals'] ?? []),
+                    fn (mixed $value): bool => $value !== '' && $value !== null,
+                ))))
+                : null;
 
             return [
                 'role' => $setting['role'],
@@ -152,7 +157,9 @@ class NotificationCenter extends Page implements HasTable
                 'rules.*.notification_type' => ['required', 'in:'.implode(',', NotificationPolicy::TYPES)],
                 'rules.*.enabled' => ['required', 'boolean'],
                 'rules.*.reminder_intervals' => ['nullable', 'array', 'min:1', 'max:8'],
-                'rules.*.reminder_intervals.*' => ['required', 'integer', 'min:1', 'max:525600', 'distinct'],
+                'rules.*.reminder_intervals.*' => ['required', 'integer', 'min:1', 'max:525600'],
+            ], [
+                'rules.*.reminder_intervals.min' => __('notifications.ui.reminder_intervals_required'),
             ])->validate();
 
             app(NotificationManager::class)->saveBusinessSettings($business, $rules);

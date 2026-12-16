@@ -14,7 +14,7 @@
     $metrics = $overview['statistics'];
 @endphp
 
-<x-filament::grid :sm="2" :xl="3" class="gap-6">
+<x-filament::grid :sm="2" :xl="3" class="min-w-0 gap-6">
     @foreach ($icons as $metric => $icon)
         {{
             Stat::make(
@@ -29,8 +29,8 @@
     @endforeach
 </x-filament::grid>
 
-<x-filament::grid :xl="2" class="gap-6">
-    <x-filament::section :heading="__('reports.bookings.by_day')">
+<x-filament::grid :xl="2" class="min-w-0 gap-6">
+    <x-filament::section :heading="__('reports.bookings.by_day')" class="min-w-0">
         @if ($metrics['total'] === 0)
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('dashboard.trend.empty') }}</p>
         @else
@@ -52,7 +52,7 @@
         @endif
     </x-filament::section>
 
-    <x-filament::section :heading="__('reports.bookings.by_status')">
+    <x-filament::section :heading="__('reports.bookings.by_status')" class="min-w-0">
         @if ($metrics['total'] + $metrics['pending'] === 0)
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('reports.bookings.empty') }}</p>
         @else

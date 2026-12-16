@@ -1176,6 +1176,32 @@ class BookingNotificationProcessingTest extends TestCase
         ]);
     }
 
+    public function test_customer_reminder_at_the_start_of_its_dispatch_window_is_queued(): void
+    {
+        Queue::fake();
+        $now = now()->startOfSecond();
+        $this->travelTo($now);
+        [$business, , $booking] = $this->makeBookingFixture($now->copy()->addMinutes(59));
+        $settings = app(CustomerNotificationService::class)->settings($business);
+        $config = $settings->settings;
+        $config['channels']['email']['enabled'] = true;
+        $config['channels']['email']['credentials'] = [
+            'host' => 'smtp.example.test',
+            'port' => 587,
+            'from_address' => 'bookings@example.test',
+        ];
+        $config['rules']['booking.reminder'] = ['enabled' => true, 'channels' => ['email'], 'lead_minutes' => 60];
+        $settings->settings = $config;
+        $settings->save();
+
+        $this->assertSame(1, app(CustomerNotificationService::class)->dispatchDueReminders());
+        $this->assertDatabaseHas('customer_notifications', [
+            'booking_id' => $booking->getKey(),
+            'event_type' => 'booking.reminder',
+            'status' => 'queued',
+        ]);
+    }
+
     public function test_notification_api_rechecks_branch_access_and_marks_only_owned_notifications_read(): void
     {
         [$business, $location, $booking] = $this->makeBookingFixture();
@@ -1255,6 +1281,48 @@ class BookingNotificationProcessingTest extends TestCase
 
         Livewire::actingAs($manager, 'web');
         Livewire::test(NotificationCenterPage::class)->assertDontSee($booking->reference);
+    }
+
+    public function test_business_notification_rules_save_without_intervals_on_non_reminder_rules(): void
+    {
+        [$business] = $this->makeBookingFixture();
+        $owner = User::factory()->create();
+        $business->users()->attach($owner, ['role' => 'owner', 'access_scope' => 'all']);
+
+        Livewire::actingAs($owner, 'web');
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        Filament::setTenant($business);
+
+        $component = Livewire::test(NotificationCenterPage::class);
+        $settings = $component->get('settings');
+        $reminderIndex = collect($settings)->search(fn (array $setting): bool =>
+            $setting['role'] === 'owner' && $setting['notification_type'] === 'booking.reminder_due'
+        );
+
+        $this->assertNotFalse($reminderIndex);
+        $settings[$reminderIndex]['reminder_intervals'] = [60, 120];
+        $component->set('settings', $settings)
+            ->call('saveSettings')
+            ->assertNotified(__('notifications.business_rules_saved'));
+
+        $this->assertDatabaseHas('business_notification_settings', [
+            'business_id' => $business->getKey(),
+            'role' => 'owner',
+            'notification_type' => 'booking.reminder_due',
+        ]);
+        $this->assertSame(
+            [60, 120],
+            json_decode(DB::table('business_notification_settings')
+                ->where('business_id', $business->getKey())
+                ->where('role', 'owner')
+                ->where('notification_type', 'booking.reminder_due')
+                ->value('reminder_intervals'), true),
+        );
+        $this->assertDatabaseHas('business_notification_settings', [
+            'business_id' => $business->getKey(),
+            'role' => 'owner',
+            'notification_type' => 'booking.created',
+        ]);
     }
 
     public function test_delayed_reschedule_uses_old_and_new_assignment_context_but_rechecks_current_access(): void

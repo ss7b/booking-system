@@ -3,11 +3,11 @@
     $statusColumns = ['confirmed', 'checked_in', 'completed', 'cancelled', 'no_show', 'pending'];
 @endphp
 
-<x-filament::section :heading="__('reports.'.$dimensions.'.title')">
+<x-filament::section :heading="__('reports.'.$dimensions.'.title')" class="min-w-0">
     @if ($rows->isEmpty())
         <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('reports.'.$dimensions.'.empty') }}</p>
     @else
-        <div class="overflow-x-auto">
+        <div class="min-w-0 overflow-x-auto">
             <table class="w-full min-w-[56rem] divide-y divide-gray-200 text-start dark:divide-white/10">
                 <thead>
                     <tr class="text-sm font-medium text-gray-500 dark:text-gray-400">

@@ -71,6 +71,10 @@ class AdminPanelProvider extends PanelProvider
                 fn () => view('filament.components.locale-switcher'),
             )
             ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn () => view('filament.components.sidebar-responsive-styles'),
+            )
+            ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
                 fn () => view('filament.components.notification-indicator-hook'),
             )

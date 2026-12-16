@@ -10,6 +10,7 @@ use App\Models\BusinessCustomerNotificationSettings;
 use App\Models\CustomerNotification;
 use App\Models\OutboxEvent;
 use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 
 final class CustomerNotificationService
@@ -96,16 +97,16 @@ final class CustomerNotificationService
                 continue;
             }
 
-            $this->recordMissedReminders($storedSettings->business_id, $leadMinutes, $channels);
             $windowEnd = now()->addMinutes($leadMinutes);
             $windowStart = $windowEnd->copy()->subMinute();
+            $this->recordMissedReminders($storedSettings->business_id, $channels, $windowStart);
 
             Booking::query()
                 ->with('customer')
                 ->where('business_id', $storedSettings->business_id)
                 ->where('status', BookingStatus::Confirmed->value)
                 ->where('starts_at', '>', now())
-                ->where('starts_at', '>', $windowStart)
+                ->where('starts_at', '>=', $windowStart)
                 ->where('starts_at', '<=', $windowEnd)
                 ->orderBy('starts_at')
                 ->chunkById(100, function ($bookings) use ($channels, &$dispatched): void {
@@ -124,15 +125,13 @@ final class CustomerNotificationService
         return $dispatched;
     }
 
-    private function recordMissedReminders(string $businessId, int $leadMinutes, array $channels): void
+    private function recordMissedReminders(string $businessId, array $channels, CarbonInterface $windowStart): void
     {
-        $missedBefore = now()->addMinutes($leadMinutes)->subMinute();
-
         Booking::query()
             ->where('business_id', $businessId)
             ->where('status', BookingStatus::Confirmed->value)
             ->where('starts_at', '>', now())
-            ->where('starts_at', '<', $missedBefore)
+            ->where('starts_at', '<', $windowStart)
             ->orderBy('starts_at')
             ->chunkById(100, function ($bookings) use ($businessId, $channels): void {
                 foreach ($bookings as $booking) {

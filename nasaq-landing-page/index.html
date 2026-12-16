@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="نَسَق نظام لإدارة الحجوزات والخدمات والفروع وجداول الفريق، مع تجربة حجز واضحة للعملاء.">
+  <title>نَسَق — حجوزات منظّمة، ويوم أكثر سلاسة</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 6.5c2.1-1.8 4.7-2.7 7.8-2.7 2.2 0 4.1.4 5.8 1.3M5 12h13.5M5 17.5c2.1 1.8 4.7 2.7 7.8 2.7 2.2 0 4.1-.4 5.8-1.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18.5" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Zm7 13 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h2m-8 3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 7.5h2a2 2 0 0 1 2 2V13m-8 0v1a2 2 0 0 0 2 2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20m1-14a3 3 0 0 1 0 5.8M17 14h.5a3.5 3.5 0 0 1 3 3.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8.3-8 10-4.5-1.7-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 15l4-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M9 7h6m-3-3v6m-5 4h2m5 0h2m-9 4h2m5 0h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 8 12 10m-12-2L20 6m-6 6 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20M9 7h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="نَسَق، إلى الصفحة الرئيسية">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"></use></svg></span>
+        <span class="brand-copy"><strong>نَسَق</strong><small>منصة إدارة الحجوزات</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+        <svg class="icon menu-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon menu-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+
+      <nav class="nav-menu" id="main-nav" aria-label="التنقل الرئيسي" data-nav>
+        <a href="#features">المزايا</a>
+        <a href="#how">طريقة العمل</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a class="mobile-cta" href="#contact">اطلب عرضًا توضيحيًا</a>
+      </nav>
+
+      <a class="button button-primary header-cta" href="#contact">اطلب عرضًا توضيحيًا <svg class="button-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-spark"></use></svg></span> تنظيم أوضح لكل موعد</div>
+          <h1>حجوزات منظّمة،<br><span>ويوم أكثر سلاسة.</span></h1>
+          <p>يجمع نَسَق المواعيد والخدمات والفروع والموظفين في مكان واحد. ويمنح عملاءك طريقة واضحة لاختيار الخدمة والوقت المتاح وإرسال الحجز.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">اطلب عرضًا توضيحيًا <svg class="button-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="button button-secondary" href="#features">استكشف المزايا</a>
+          </div>
+          <div class="hero-note"><svg aria-hidden="true"><use href="#i-check"></use></svg> للأنشطة التي تعتمد على الخدمات والمواعيد</div>
+        </div>
+
+        <div class="hero-visual" data-reveal style="--reveal-delay: 130ms" aria-label="معاينة توضيحية لواجهات نَسَق">
+          <div class="visual-wash" aria-hidden="true"></div>
+          <div class="preview-label"><svg aria-hidden="true"><use href="#i-spark"></use></svg> معاينة توضيحية — بيانات غير فعلية</div>
+          <div class="dashboard-window" aria-hidden="true">
+            <div class="window-topbar"><span class="window-dots"><i></i><i></i><i></i></span><span>لوحة إدارة الحجوزات</span><span class="window-control"></span></div>
+            <div class="dashboard-body">
+              <aside class="dashboard-sidebar">
+                <div class="mini-brand"><span><svg><use href="#i-mark"></use></svg></span> نَسَق</div>
+                <div class="sidebar-links">
+                  <span class="selected"><svg><use href="#i-calendar"></use></svg> الحجوزات</span>
+                  <span><svg><use href="#i-grid"></use></svg> الخدمات</span>
+                  <span><svg><use href="#i-team"></use></svg> فريق العمل</span>
+                  <span><svg><use href="#i-branch"></use></svg> الفروع</span>
+                  <span><svg><use href="#i-chart"></use></svg> التقارير</span>
+                </div>
+                <div class="sidebar-profile"><i>ن</i><span>مساحة النشاط<small>إدارة الحساب</small></span></div>
+              </aside>
+              <div class="dashboard-main">
+                <div class="dash-heading"><div><small>مساحة العمل / الحجوزات</small><h2>جدول المواعيد</h2></div><span class="dash-user">ن</span></div>
+                <div class="dash-controls"><span>هذا الأسبوع <b>⌄</b></span><span class="dash-add"><b>＋</b> إضافة حجز</span></div>
+                <div class="week-grid">
+                  <span>الأحد<b>١٢</b></span><span>الإثنين<b>١٣</b></span><span class="day-active">الثلاثاء<b>١٤</b></span><span>الأربعاء<b>١٥</b></span><span>الخميس<b>١٦</b></span><span>الجمعة<b>١٧</b></span><span>السبت<b>١٨</b></span>
+                </div>
+                <div class="agenda-header"><strong>مواعيد اليوم</strong><span>عرض الجدول</span></div>
+                <div class="agenda-list">
+                  <div class="agenda-item"><span class="agenda-time">صباحًا</span><span class="agenda-detail"><b>استشارة أولية</b><small>اسم العميل · اسم الموظف</small></span><i class="status-dot"></i></div>
+                  <div class="agenda-item"><span class="agenda-time">منتصف اليوم</span><span class="agenda-detail"><b>جلسة تدريب</b><small>اسم العميل · اسم الموظف</small></span><i class="status-dot status-waiting"></i></div>
+                  <div class="agenda-item"><span class="agenda-time">مساءً</span><span class="agenda-detail"><b>خدمة العناية</b><small>اسم العميل · اسم الموظف</small></span><i class="status-dot"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-card" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-speaker"></div>
+              <div class="phone-brand"><i></i><b>نَسَق</b></div>
+              <span class="phone-kicker">احجز موعدك</span>
+              <h3>اختر وقتًا يناسبك</h3>
+              <span class="phone-label">الخدمة</span>
+              <div class="phone-select">اختر خدمة <b>⌄</b></div>
+              <span class="phone-label">الموعد</span>
+              <div class="phone-select selected">الأوقات المتاحة <b>⌄</b></div>
+              <div class="phone-submit">متابعة الحجز <svg><use href="#i-arrow"></use></svg></div>
+            </div>
+          </div>
+          <div class="visual-caption"><span class="caption-dot"></span> مسار حجز مصمم للجوال والكمبيوتر</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem-section" id="challenge">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-grid"></use></svg></span> من التشتت إلى الوضوح</div>
+          <h2>إذا تفرّقت المواعيد،<br>يصعب أن ترى الصورة كاملة.</h2>
+          <p>المتابعة اليدوية وتعدد الخدمات والفروع قد تجعل تنسيق اليوم مرهقًا. يساعد نَسَق على جمع تفاصيل الحجز في مسار أوضح للفريق والعميل.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card" data-reveal style="--reveal-delay: 0ms">
+            <span class="card-icon icon-peach"><svg aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+            <h3>جدول يسهل متابعته</h3>
+            <p>اجمع الحجوزات في لوحة تشغيل واحدة، وراجع المواعيد من مكان واحد.</p>
+          </article>
+          <article class="problem-card" data-reveal style="--reveal-delay: 90ms">
+            <span class="card-icon"><svg aria-hidden="true"><use href="#i-branch"></use></svg></span>
+            <h3>تنسيق الفروع والخدمات</h3>
+            <p>اربط كل خدمة بمواقع تقديمها وبالفريق المرتبط بها، حسب إعداد نشاطك.</p>
+          </article>
+          <article class="problem-card" data-reveal style="--reveal-delay: 180ms">
+            <span class="card-icon"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span>
+            <h3>اختيار وقت متاح</h3>
+            <p>اعرض الأوقات المتاحة بحسب جدول الخدمة والموظف والموقع المحدد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-heading center" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-spark"></use></svg></span> أدوات عملية لإدارة الحجز</div>
+          <h2>كل ما يحتاجه الموعد،<br>في مسار واحد.</h2>
+          <p>خصائص تساعدك على تنظيم تفاصيل التشغيل اليومية ومتابعة الحجز من جهة النشاط والعميل.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card" data-reveal style="--reveal-delay: 0ms"><div class="feature-top"><span class="card-icon"><svg><use href="#i-calendar"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>إدارة المواعيد</h3><p>راجع الحجوزات وتابع حالتها، وأنشئها أو أعد جدولتها من لوحة الإدارة.</p></article>
+          <article class="feature-card" data-reveal style="--reveal-delay: 70ms"><div class="feature-top"><span class="card-icon icon-peach"><svg><use href="#i-grid"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>الخدمات والفروع</h3><p>نظّم الخدمات ومواقع تقديمها، واربطها بإعدادات كل فرع.</p></article>
+          <article class="feature-card" data-reveal style="--reveal-delay: 140ms"><div class="feature-top"><span class="card-icon"><svg><use href="#i-team"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>جداول الفريق والتوفر</h3><p>حدد أوقات العمل ومدد الخدمات، ودع العميل يختار من الفترات المتاحة.</p></article>
+          <article class="feature-card" data-reveal style="--reveal-delay: 0ms"><div class="feature-top"><span class="card-icon icon-peach"><svg><use href="#i-bell"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>إشعارات داخلية</h3><p>تابع التنبيهات المرتبطة بحجوزات النشاط من مركز الإشعارات في لوحة الإدارة.</p></article>
+          <article class="feature-card" data-reveal style="--reveal-delay: 70ms"><div class="feature-top"><span class="card-icon"><svg><use href="#i-shield"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>صلاحيات الفريق</h3><p>وزّع صلاحيات أعضاء الفريق، وحدد نطاق الوصول إلى بيانات الفروع.</p></article>
+          <article class="feature-card" data-reveal style="--reveal-delay: 140ms"><div class="feature-top"><span class="card-icon icon-peach"><svg><use href="#i-chart"></use></svg></span><span class="feature-arrow"><svg><use href="#i-arrow"></use></svg></span></div><h3>تقارير تشغيلية</h3><p>استعرض تقارير الحجوزات والخدمات والفريق ضمن لوحة النشاط.</p></article>
+        </div>
+        <div class="responsive-note" data-reveal><svg aria-hidden="true"><use href="#i-check"></use></svg> واجهة إدارة على الكمبيوتر، ومسار حجز متجاوب مع شاشة الجوال.</div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="how">
+      <div class="container">
+        <div class="section-heading center" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span> تجربة حجز واضحة</div>
+          <h2>كيف يعمل؟<br>ثلاث خطوات بسيطة.</h2>
+          <p>مسار قصير يساعد العميل على الوصول إلى الخدمة والوقت المناسبين وإرسال بيانات الحجز.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card" data-reveal style="--reveal-delay: 0ms"><span class="step-number">١</span><span class="step-icon"><svg><use href="#i-grid"></use></svg></span><h3>اختر الخدمة والموقع</h3><p>يحدد العميل نوع الخدمة والفرع الذي يرغب بزيارته.</p></article>
+          <article class="step-card" data-reveal style="--reveal-delay: 110ms"><span class="step-number">٢</span><span class="step-icon"><svg><use href="#i-clock"></use></svg></span><h3>اختر وقتًا متاحًا</h3><p>يظهر التوفر وفق الجداول وإعداد الخدمة، ليختار العميل الوقت المناسب له.</p></article>
+          <article class="step-card" data-reveal style="--reveal-delay: 220ms"><span class="step-number">٣</span><span class="step-icon"><svg><use href="#i-check"></use></svg></span><h3>أرسل تفاصيل الحجز</h3><p>يدخل العميل بيانات التواصل المطلوبة، ثم يُسجل الحجز لمتابعته من لوحة النشاط.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="use-section" id="uses">
+      <div class="container use-layout">
+        <div class="use-copy" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-branch"></use></svg></span> قطاعات وأنشطة متنوعة</div>
+          <h2>لنشاطك الذي<br>يعمل بالمواعيد.</h2>
+          <p>يمكن إعداد الخدمات والفروع وجداول الفريق بما يلائم أنشطة متعددة تعتمد على المواعيد.</p>
+          <a class="text-link" href="#contact">لنتحدث عن احتياج نشاطك <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div class="use-grid">
+          <article class="use-card" data-reveal style="--reveal-delay: 0ms"><span class="use-icon"><svg><use href="#i-clinic"></use></svg></span><span><b>العيادات والمراكز الصحية</b><small>لمواعيد الخدمات والمختصين</small></span></article>
+          <article class="use-card" data-reveal style="--reveal-delay: 80ms"><span class="use-icon"><svg><use href="#i-scissors"></use></svg></span><span><b>الصالونات ومراكز العناية</b><small>لتنظيم الخدمات ومواعيد الفريق</small></span></article>
+          <article class="use-card" data-reveal style="--reveal-delay: 160ms"><span class="use-icon"><svg><use href="#i-book"></use></svg></span><span><b>مراكز التدريب والتعليم</b><small>لجلسات التدريب والدروس</small></span></article>
+          <article class="use-card" data-reveal style="--reveal-delay: 240ms"><span class="use-icon"><svg><use href="#i-briefcase"></use></svg></span><span><b>الاستشاريون ومقدمو الخدمات</b><small>لحجز الاستشارات والمواعيد</small></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-spark"></use></svg></span> الأسئلة الشائعة</div>
+          <h2>إجابات مختصرة<br>قبل أن تبدأ.</h2>
+          <p>لم تجد إجابة سؤالك؟ تواصل معنا باستخدام المعلومات في أسفل الصفحة.</p>
+        </div>
+        <div class="faq-list" data-reveal style="--reveal-delay: 120ms">
+          <details class="faq-item" open>
+            <summary>هل يحتاج العميل إلى إنشاء حساب لحجز موعد؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">لا. يمكن للعميل إرسال حجز عام دون إنشاء حساب، مع إدخال بيانات التواصل المطلوبة.</div>
+          </details>
+          <details class="faq-item">
+            <summary>كيف أبدأ إعداد النظام لنشاطي؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">تُجهز بيانات النشاط وخدماته ومواقعه وجداول العمل، ثم تُضبط صلاحيات أعضاء الفريق. <a href="#contact">اطلب عرضًا توضيحيًا</a> لمعرفة خطوات الإعداد المناسبة.</div>
+          </details>
+          <details class="faq-item">
+            <summary>ما الأنشطة التي يمكنها استخدام نَسَق؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">الأنشطة التي تقدم خدمات بمواعيد، مثل العيادات والصالونات ومراكز التدريب والاستشارات، وغيرها مما يناسب إعداد الخدمات والفروع والجداول.</div>
+          </details>
+          <details class="faq-item">
+            <summary>ما أسعار الاشتراك؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">[أضف معلومات الأسعار والباقات المعتمدة].</div>
+          </details>
+          <details class="faq-item">
+            <summary>كيف أتواصل مع الدعم أو أطلب عرضًا؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">[أضف البريد الإلكتروني أو رقم التواصل المخصص للدعم وطلبات العرض].</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div class="contact-decoration decoration-a" aria-hidden="true"></div>
+          <div class="contact-decoration decoration-b" aria-hidden="true"></div>
+          <div class="contact-copy">
+            <div class="eyebrow"><span class="eyebrow-icon"><svg aria-hidden="true"><use href="#i-spark"></use></svg></span> خطوتك التالية</div>
+            <h2>اكتشف كيف يناسب نَسَق طريقة عملك.</h2>
+            <p>اطلب عرضًا توضيحيًا، وتعرّف على طريقة إعداد الخدمات والفروع والجداول لنشاطك. أضف معلومات التواصل المعتمدة لاستقبال طلبات الزوار.</p>
+            <div class="contact-details" id="contact-info">
+              <span><svg aria-hidden="true"><use href="#i-mail"></use></svg> البريد الإلكتروني: [أضف المعلومة]</span>
+              <span><svg aria-hidden="true"><use href="#i-phone"></use></svg> رقم التواصل: [أضف المعلومة]</span>
+            </div>
+          </div>
+          <a class="button button-lime contact-cta" href="#contact-info">اطلب عرضًا توضيحيًا <svg class="button-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <footer class="footer">
+          <a class="brand footer-brand" href="#top" aria-label="نَسَق، العودة إلى أعلى الصفحة"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"></use></svg></span><span class="brand-copy"><strong>نَسَق</strong><small>إدارة الحجوزات بوضوح</small></span></a>
+          <nav class="footer-links" aria-label="روابط التذييل"><a href="#features">المزايا</a><a href="#how">طريقة العمل</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">التواصل</a></nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

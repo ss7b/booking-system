@@ -39,13 +39,13 @@
     ];
 @endphp
 
-<div wire:key="dashboard-trend-{{ md5(serialize([$chartData, $options])) }}">
+<div wire:key="dashboard-trend-{{ md5(serialize([$chartData, $options])) }}" class="min-w-0">
     <div
         x-load
         x-load-src="{{ FilamentAsset::getAlpineComponentSrc('chart', 'filament/widgets') }}"
         wire:ignore
         x-data="chart({ cachedData: @js($chartData), options: @js($options), type: 'line' })"
-        class="relative"
+        class="relative min-w-0"
         style="height: 18rem"
     >
         <canvas x-ref="canvas" role="img" aria-label="{{ __('dashboard.trend.title') }}"></canvas>

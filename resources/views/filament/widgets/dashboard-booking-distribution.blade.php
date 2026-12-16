@@ -5,12 +5,12 @@
 
     <ul class="grid gap-y-4">
         @foreach ($rows as $row)
-            <li class="grid gap-y-2">
+            <li class="grid min-w-0 gap-y-2">
                 <div class="flex items-center justify-between gap-4 text-sm">
-                    <span class="break-words text-gray-950 dark:text-white">
+                    <span class="min-w-0 break-words text-gray-950 dark:text-white">
                         {{ $row['id'] === null ? ($unassignedLabel ?? $unnamedLabel) : ($row['name'] ?? $unnamedLabel) }}
                     </span>
-                    <span class="font-semibold text-gray-950 dark:text-white">
+                    <span class="shrink-0 font-semibold text-gray-950 dark:text-white">
                         {{ $row['count'] }}
                     </span>
                 </div>

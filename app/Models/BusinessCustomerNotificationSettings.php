@@ -30,7 +30,7 @@ class BusinessCustomerNotificationSettings extends BookingModel
             ],
             'rules' => [
                 'booking.created' => ['enabled' => false, 'channels' => ['email', 'whatsapp', 'sms']],
-                'booking.reminder' => ['enabled' => false, 'channels' => ['email', 'whatsapp', 'sms'], 'lead_minutes' => 1440],
+                'booking.reminder' => ['enabled' => false, 'channels' => ['email', 'whatsapp', 'sms'], 'lead_minutes' => 60],
                 'booking.rescheduled' => ['enabled' => false, 'channels' => ['email', 'whatsapp', 'sms']],
                 'booking.cancelled' => ['enabled' => false, 'channels' => ['email', 'whatsapp', 'sms']],
             ],

@@ -30,7 +30,7 @@
 @endphp
 
 <div class="grid min-w-0 gap-6">
-    <x-filament::section :heading="__('reports.comparison.periods_heading')">
+    <x-filament::section :heading="__('reports.comparison.periods_heading')" class="min-w-0">
         <div class="grid gap-4 md:grid-cols-2">
             @foreach ([
                 ['name' => $currentPeriodName, 'start' => $window->currentStart, 'end' => $window->currentEnd],
@@ -72,8 +72,8 @@
         @endif
     </x-filament::section>
 
-    <x-filament::section :heading="__('reports.comparison.metrics_heading')">
-        <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+    <x-filament::section :heading="__('reports.comparison.metrics_heading')" class="min-w-0">
+        <div class="grid min-w-0 gap-4 sm:grid-cols-2 2xl:grid-cols-3">
             @foreach ($metrics as $metric => $values)
                 @php
                     $isRate = $metric === 'cancellation_rate';
@@ -97,7 +97,7 @@
                         : number_format($values['previous']);
                 @endphp
 
-                <div class="rounded-xl border border-gray-200 p-4 dark:border-white/10">
+                <div class="min-w-0 rounded-xl border border-gray-200 p-4 dark:border-white/10">
                     <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $metricLabels[$metric] }}</h3>
                     <p class="mt-3 text-2xl font-semibold text-gray-950 dark:text-white">{{ $currentValue }}</p>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -131,7 +131,7 @@
         </p>
     </x-filament::section>
 
-    <x-filament::section :heading="__('reports.comparison.trend_heading')">
+    <x-filament::section :heading="__('reports.comparison.trend_heading')" class="min-w-0">
         @if ($comparison['trend'] === null)
             <p class="text-sm text-gray-500 dark:text-gray-400">
                 {{ $window->currentDays > 366 || $window->previousDays > 366
@@ -154,7 +154,7 @@
             <div
                 role="img"
                 aria-label="{{ __('reports.comparison.trend_accessible_label') }}"
-                class="overflow-x-auto"
+                class="min-w-0 overflow-x-auto"
             >
                 <div class="grid min-w-[42rem] gap-2" style="grid-template-columns: repeat({{ count($comparison['trend']['labels']) }}, minmax(1.5rem, 1fr))">
                     @foreach ($comparison['trend']['labels'] as $index => $day)
@@ -187,11 +187,11 @@
         @endif
     </x-filament::section>
 
-    <x-filament::section :heading="__('reports.comparison.services_heading')">
+    <x-filament::section :heading="__('reports.comparison.services_heading')" class="min-w-0">
         @if ($comparison['services'] === [])
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('reports.comparison.services_empty') }}</p>
         @else
-            <div class="overflow-x-auto">
+            <div class="min-w-0 overflow-x-auto">
                 <table class="w-full min-w-[38rem] divide-y divide-gray-200 text-start dark:divide-white/10">
                     <thead>
                         <tr class="text-sm font-medium text-gray-500 dark:text-gray-400">

@@ -1,6 +1,6 @@
-<div class="grid min-w-0 gap-6" data-reports-content data-report-section="{{ $section }}">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="overflow-x-auto">
+<div class="grid w-full min-w-0 gap-6" data-reports-content data-report-section="{{ $section }}">
+    <div class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0 overflow-x-auto">
             <x-filament::tabs :label="__('reports.title')">
                 @foreach ($sections as $reportSection)
                     <x-filament::tabs.item
@@ -18,7 +18,7 @@
         </div>
 
         @if (in_array($section, ['bookings', 'services', 'staff'], true))
-            <form method="POST" action="{{ route('filament.admin.reports.export', ['tenant' => $business, 'section' => $section]) }}" class="flex flex-wrap items-center gap-2">
+            <form method="POST" action="{{ route('filament.admin.reports.export', ['tenant' => $business, 'section' => $section]) }}" class="flex min-w-0 flex-wrap items-center gap-2">
                 @csrf
                 <input type="hidden" name="branch_id" value="{{ $branchId }}">
                 <input type="hidden" name="period" value="{{ $period }}">
@@ -53,7 +53,7 @@
             ? __('reports.filters.date_range', ['start' => $formatDate($startDate), 'end' => $formatDate($endDate)])
             : __('dashboard.filters.'.$period);
     @endphp
-    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+    <p class="break-words text-sm font-medium text-gray-500 dark:text-gray-400">
         {{ __('reports.filters.active', ['branch' => $branches[$branchId], 'period' => $activePeriod]) }}
     </p>
 
